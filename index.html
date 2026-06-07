@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 05 · Atelier — TMK Performances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--prune:#8C1E70;--prune-dk:#5E1349;--prune-lt:#F4E6EE;--accent:#C77BAA;--charbon:#283C28;--gris:#3C3C3C;--line:#E6D5E0;--line-soft:#F0E4EC;--bg:#FBF7FA;--surface:#fff;--muted:#9A8094;--ok:#2d8659;--warn:#c87b00;--shadow:0 1px 2px rgba(94,19,73,.05),0 10px 34px rgba(94,19,73,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Mulish',sans-serif;background:var(--bg);color:var(--charbon);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background-image:radial-gradient(circle at 4% 5%,rgba(140,30,112,.05),transparent 34%),radial-gradient(circle at 96% 96%,rgba(199,123,170,.07),transparent 40%);min-height:100vh;padding:30px 18px 80px}
+.wrap{max-width:880px;margin:0 auto}
+.brand{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--prune);padding-bottom:12px}
+.logo{font-size:22px;font-weight:800}.logo .tmk{color:var(--charbon)}.logo .sw{color:var(--prune)}.logo .pf{color:var(--gris);font-weight:600}
+.badge{background:var(--charbon);color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:30px}
+.titleblock{margin:26px 0 16px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--prune);font-weight:800;margin-bottom:8px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(26px,4vw,40px);line-height:1.06;letter-spacing:-.02em;color:var(--prune-dk)}
+h1 em{font-style:italic;color:var(--prune)}
+.lede{margin-top:10px;color:#6b5662;font-size:15.5px;max-width:680px}
+.caserem{background:var(--prune-lt);border:1px solid #e7cede;border-radius:9px;margin:18px 0 4px;overflow:hidden}
+.cr-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--prune-dk);font-weight:800;padding:10px 18px;border-bottom:1px solid #e7cede}
+.cr-b{padding:13px 18px;font-size:14px;color:#5b4a54}
+.cr-b .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-bottom:8px}
+@media(max-width:560px){.cr-b .grid{grid-template-columns:1fr}}
+.cr-b .it .l{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cr-b .it .v{font-size:13.5px;font-weight:700;color:var(--charbon)}
+.cr-b p{margin-top:4px}.cr-b strong{color:var(--prune-dk)}
+.instructions{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0 8px;font-size:13.5px;color:#5b4a54}
+.instructions strong{color:var(--prune-dk)}
+.progress{display:flex;gap:6px;margin:14px 0 26px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.progress .step{flex:1;height:6px;background:var(--line);border-radius:3px;transition:.3s}
+.progress .step.active{background:var(--accent)}.progress .step.done{background:var(--prune)}
+.q-card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:32px;margin-bottom:22px;box-shadow:var(--shadow);display:none;animation:slide .4s ease}
+.q-card.visible{display:block}
+@keyframes slide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.q-header{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.q-num{font-family:'Fraunces',serif;font-size:50px;font-weight:400;font-style:italic;color:var(--accent);line-height:1}
+.q-meta{flex:1}.q-eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:800}
+.q-meta h3{font-family:'Fraunces',serif;font-weight:500;font-size:23px;line-height:1.25;color:var(--prune-dk)}
+.q-body{padding-top:22px}
+.q-prompt{background:var(--prune-lt);border-left:3px solid var(--prune);padding:15px 19px;margin-bottom:18px;border-radius:0 6px 6px 0;font-size:15px;color:var(--charbon)}
+.q-prompt strong{color:var(--prune-dk)}
+.q-instruction{font-size:14px;color:#6b5662;font-style:italic;margin-bottom:14px}
+.fiche-block{margin-bottom:20px;border:1px solid var(--accent);border-radius:7px;overflow:hidden}
+.fiche-toggle{width:100%;text-align:left;padding:13px 17px;background:#FBF1F7;border:none;cursor:pointer;font-family:'Mulish',sans-serif;font-size:14px;font-weight:700;color:var(--prune-dk);display:flex;align-items:center;justify-content:space-between}
+.fiche-toggle:hover{background:#f6e7f1}.fiche-toggle .chev{transition:transform .3s;font-size:12px;color:var(--prune)}.fiche-toggle.open .chev{transform:rotate(180deg)}
+.fiche-content{max-height:0;overflow:hidden;transition:max-height .4s ease;background:#fff}.fiche-content.open{max-height:700px}
+.fiche-inner{padding:18px 20px;border-top:1px solid var(--line)}.fiche-inner h4{font-family:'Fraunces',serif;font-size:17px;color:var(--prune-dk);margin-bottom:10px;font-weight:600}
+.fiche-inner ul{margin-left:18px}.fiche-inner li{margin-bottom:6px;font-size:14px;color:#5b4a54}.fiche-inner li strong{color:var(--charbon)}
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+@media(max-width:560px){.ans-grid{grid-template-columns:1fr}}
+.afield label{display:block;font-size:13px;font-weight:700;color:var(--charbon);margin-bottom:5px}
+.inwrap{position:relative}.inwrap .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;font-weight:700}
+input[type=number]{width:100%;padding:11px 32px 11px 13px;font-family:'Mulish',sans-serif;font-size:16px;font-weight:700;color:var(--prune-dk);background:var(--bg);border:1px solid var(--line);border-radius:7px}
+input[type=number]:focus{outline:none;border-color:var(--prune);background:#fff;box-shadow:0 0 0 3px rgba(140,30,112,.13)}
+.ta-label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:var(--charbon)}
+textarea{width:100%;min-height:180px;padding:14px 16px;font-family:'Mulish',sans-serif;font-size:15px;line-height:1.6;color:var(--charbon);background:var(--bg);border:1px solid var(--line);border-radius:7px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--prune);background:#fff;box-shadow:0 0 0 3px rgba(140,30,112,.13)}
+.char-counter{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+.char-counter .count{font-weight:700}.char-counter .count.warn{color:var(--warn)}.char-counter .count.ok{color:var(--ok)}
+.no-paste{font-style:italic}.no-paste .ic{color:#b8232a;margin-right:4px}
+.paste-alert{background:#fdeaea;border:1px solid #f0c4c6;color:#b8232a;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:13px;font-weight:600;display:none}.paste-alert.visible{display:block;animation:slide .3s ease}
+.length-warning{background:#FDF6E9;border:1px solid #E8C97A;color:#7a5708;padding:14px 18px;border-radius:6px;margin-top:14px;font-size:13px;display:none}.length-warning.visible{display:block;animation:slide .3s ease}
+.length-warning strong{color:#5e4406}.length-warning .acts{display:flex;gap:10px;margin-top:10px}.length-warning button{padding:7px 14px;font-size:12px;font-weight:700}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);gap:14px}
+button{font-family:'Mulish',sans-serif;font-size:14px;font-weight:700;padding:12px 22px;border:1px solid var(--line);background:#fff;color:var(--prune-dk);border-radius:7px;cursor:pointer;transition:.18s}
+button:hover:not(:disabled){border-color:var(--prune);transform:translateY(-1px)}
+button.prune{background:var(--prune);color:#fff;border-color:var(--prune)}button.prune:hover{background:var(--prune-dk);border-color:var(--prune-dk)}
+button.accent{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800}
+.q-ind{font-size:13px;color:var(--muted);font-weight:600}.q-ind strong{color:var(--prune-dk)}
+.summary{background:linear-gradient(135deg,#fdf7fb,#f7e9f2);border:1px solid var(--accent);border-radius:11px;padding:36px;margin-top:24px;display:none;box-shadow:var(--shadow)}
+.summary.visible{display:block;animation:slide .4s ease}
+.summary h3{font-family:'Fraunces',serif;font-size:28px;font-weight:500;color:var(--prune-dk);margin-bottom:8px}
+.summary .sl{color:#6b5662;font-size:15.5px;margin-bottom:24px}
+.s-sec{margin-bottom:18px;padding:18px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.s-sec h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--prune);font-weight:800;margin-bottom:10px}
+.s-meta{font-size:11px;color:var(--muted);margin:6px 0 4px}.s-meta .b{display:inline-block;padding:2px 9px;border-radius:11px;font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.b.short{background:#fff3d6;color:#855c00}.b.ok{background:#ddf3e5;color:#1d6b46}.b.empty{background:#fdeaea;color:#b8232a}
+.s-ans{font-size:14px;color:#5b4a54;white-space:pre-wrap;line-height:1.6}.s-ans.empty{color:var(--muted);font-style:italic}
+.s-num{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:14px}.s-num b{color:var(--prune-dk);font-variant-numeric:tabular-nums}
+.gw{background:#FDF6E9;border:1px solid #E8C97A;color:#7a5708;padding:14px 18px;border-radius:7px;margin-bottom:22px;font-size:13px;display:none}.gw.visible{display:block}
+.name-input{margin-bottom:22px}.name-input label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--prune-dk)}
+.name-input input{width:100%;padding:11px 14px;font-family:'Mulish',sans-serif;font-size:15px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.name-input input:focus{outline:none;border-color:var(--prune);background:#fff;box-shadow:0 0 0 3px rgba(140,30,112,.13)}
+.acts-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
+@media(max-width:640px){.q-card{padding:24px 20px}.q-num{font-size:42px}.nav-row{flex-direction:column;align-items:stretch}.nav-row button{width:100%}.acts-row button{width:100%}}
+</style></head><body><div class="wrap">
+<div class="brand"><div class="logo"><span class="tmk">TMK</span><span class="sw">&nbsp;&#8250;&nbsp;</span><span class="pf">Performances</span></div><div class="badge">IOBSP · Garanties 05</div></div>
+<div class="titleblock"><div class="eyebrow">Module 05 · Atelier</div><h1>Le nantissement</h1><p class="lede">Brigitte Caron veut investir sans hypothéquer. Répondez en situation, puis générez le PDF.</p></div>
+<div class="caserem"><div class="cr-h">Rappel du cas &#183; Brigitte Caron</div><div class="cr-b"><div class="grid"><div class="it"><div class="l">Cliente</div><div class="v">Brigitte Caron, 55 ans, cadre</div></div><div class="it"><div class="l">Épargne</div><div class="v">Assurance-vie de 90 000 €</div></div><div class="it"><div class="l">Projet</div><div class="v">Investissement de 150 000 €</div></div><div class="it"><div class="l">Souhait</div><div class="v">Ne pas hypothéquer son bien</div></div></div><p>Vous lui proposez de mettre son assurance-vie en garantie par un nantissement.</p></div></div>
+<div class="instructions"><strong>Consigne.</strong> Vous êtes en entretien : répondez avec des mots simples, comme si le client était en face de vous. Le copier-coller est désactivé. Une fois terminé, générez le PDF et déposez-le dans le LMS.</div>
+<div class="progress" id="progress"></div>
+<div id="cards"></div>
+<div class="summary" id="summary"><h3>Votre synthèse est prête</h3><p class="sl">Relisez vos réponses, puis téléchargez le PDF à déposer dans le LMS.</p>
+<div class="gw" id="gw"><strong>Attention.</strong> <span id="gwt"></span></div>
+<div class="name-input"><label for="trainee">Votre nom (apparaîtra sur le PDF)</label><input type="text" id="trainee" placeholder="Prénom Nom"></div>
+<div id="summaryBody"></div>
+<div class="acts-row"><button class="accent" onclick="downloadPDF()">&#8595; Télécharger le PDF</button><button onclick="showQ(1)">&#8592; Modifier mes réponses</button></div></div>
+<div class="foot">TMK Performances — SARL au capital de 20 000 € — RCS Lille Métropole 498 419 241 · Outil pédagogique</div>
+</div>
+<script>const MODULE={"slug": "m05", "badge": "IOBSP · Garanties 05", "moduleLabel": "Module 05 · Atelier", "h1": "Le nantissement", "lede": "Brigitte Caron veut investir sans hypothéquer. Répondez en situation, puis générez le PDF.", "caseTitle": "Brigitte Caron", "filename": "Exercice_M05_Nantissement", "pdfTitle": "Module 05 — Le nantissement", "caseGrid": [["Cliente", "Brigitte Caron, 55 ans, cadre"], ["Épargne", "Assurance-vie de 90 000 €"], ["Projet", "Investissement de 150 000 €"], ["Souhait", "Ne pas hypothéquer son bien"]], "caseText": "Vous lui proposez de mettre son assurance-vie en garantie par un nantissement.", "questions": [{"eyebrow": "Module 05 · Face client", "title": "Qu'est-ce qu'un nantissement ?", "prompt": "Expliquez à Brigitte ce qu'est un <strong>nantissement</strong> et son intérêt dans sa situation.", "fiche": {"title": "Points à couvrir", "items": ["Garantie sur un bien meuble <strong>incorporel</strong> (assurance-vie).", "La cliente <strong>conserve son épargne</strong>, qui garantit le prêt.", "<strong>Pas de frais d'inscription</strong> hypothécaire."]}, "fields": [{"kind": "textarea", "id": "q1", "min": 280, "placeholder": "Ex. : « Plutôt que d'hypothéquer un bien, nous pouvons adosser le prêt à votre assurance-vie… »"}]}, {"eyebrow": "Module 05 · Notions", "title": "Nantissement ou gage ?", "prompt": "Distinguez clairement le <strong>nantissement</strong> du <strong>gage</strong>.", "fiche": {"title": "Points à couvrir", "items": ["Nantissement : bien <strong>incorporel</strong> (créance, assurance-vie, parts sociales).", "Gage : bien <strong>corporel</strong> (véhicule, matériel…).", "Même logique, nature du bien différente."]}, "fields": [{"kind": "textarea", "id": "q2", "min": 240, "placeholder": "Ex. : « La différence tient à la nature du bien… »"}]}, {"eyebrow": "Module 05 · Comparaison", "title": "L'avantage face à l'hypothèque", "prompt": "Quel est l'<strong>avantage</strong> du nantissement par rapport à une hypothèque, pour Brigitte ?", "fields": [{"kind": "textarea", "id": "q3", "min": 220, "placeholder": "Ex. : « L'intérêt principal pour vous, c'est… »"}]}]};
+
+const Q=MODULE.questions, TOTAL=Q.length;
+let currentQ=1, dismissed={};
+const $=id=>document.getElementById(id);
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtNum(v){v=parseFloat(String(v).replace(',','.'));if(!isFinite(v))return'';const p=Math.abs(v).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return (v<0?'-':'')+p[0]+','+p[1];}
+
+function fieldsHTML(q){
+  const nums=q.fields.filter(f=>f.kind==='number');
+  const tas=q.fields.filter(f=>f.kind==='textarea');
+  let h='';
+  if(nums.length){h+='<div class="ans-grid">'+nums.map(f=>`<div class="afield"><label>${f.label}</label><div class="inwrap"><input type="number" step="0.01" id="${f.id}" placeholder="0,00"><span class="unit">${f.unit||'\u20AC'}</span></div></div>`).join('')+'</div>';}
+  tas.forEach(f=>{
+    if(f.label)h+=`<label class="ta-label">${f.label}</label>`;
+    h+=`<textarea id="${f.id}" data-min="${f.min||0}" placeholder="${(f.placeholder||'').replace(/"/g,'&quot;')}"></textarea>`;
+    h+=`<div class="paste-alert" id="paste_${f.id}">\u26A0 Copier-coller d\u00e9sactiv\u00e9. Merci de r\u00e9diger votre r\u00e9ponse vous-m\u00eame.</div>`;
+    h+=`<div class="char-counter"><span class="no-paste"><span class="ic">\u2298</span>Copier-coller d\u00e9sactiv\u00e9</span><span><span class="count" id="count_${f.id}">0</span> caract\u00e8res</span></div>`;
+  });
+  return h;
+}
+function buildCards(){
+  const c=$('cards');c.innerHTML='';
+  Q.forEach((q,idx)=>{const qi=idx+1;
+    const fiche=q.fiche?`<div class="fiche-block"><button type="button" class="fiche-toggle" onclick="toggleFiche(this)"><span>\uD83D\uDCC4 ${q.fiche.title||"Fiche d'aide"}</span><span class="chev">\u25BC</span></button><div class="fiche-content"><div class="fiche-inner"><h4>Points \u00e0 couvrir</h4><ul>${q.fiche.items.map(function(i){return '<li>'+i+'</li>';}).join('')}</ul></div></div></div>`:'';
+    const prev=qi>1?`<button onclick="goPrev(${qi})">\u2190 Pr\u00e9c\u00e9dent</button>`:'<span></span>';
+    const last=qi===TOTAL;
+    const next=`<button class="${last?'accent':'prune'}" onclick="tryNext(${qi})">${last?'Voir ma synth\u00e8se \u2192':'Question suivante \u2192'}</button>`;
+    c.insertAdjacentHTML('beforeend',`<div class="q-card${qi===1?' visible':''}" data-q="${qi}">
+      <div class="q-header"><div class="q-num">${String(qi).padStart(2,'0')}</div><div class="q-meta"><div class="q-eyebrow">${q.eyebrow||''}</div><h3>${q.title}</h3></div></div>
+      <div class="q-body"><div class="q-prompt">${q.prompt}</div>${fiche}${q.instruction?`<p class="q-instruction">${q.instruction}</p>`:''}${fieldsHTML(q)}
+      <div class="length-warning" id="warn_${qi}"><strong>Votre r\u00e9ponse semble courte.</strong> Approfondissez avant de continuer, pour une explication compl\u00e8te.
+        <div class="acts"><button onclick="forceNext(${qi})">Passer quand m\u00eame</button><button class="prune" onclick="dismissWarn(${qi})">Compl\u00e9ter</button></div></div></div>
+      <div class="nav-row">${prev}<span class="q-ind">Question <strong>${qi}</strong> / ${TOTAL}</span>${next}</div></div>`);
+  });
+}
+function buildProgress(){const p=$('progress');p.innerHTML='';for(let i=1;i<=TOTAL;i++){const s=document.createElement('div');s.className='step';if(i<currentQ)s.classList.add('done');if(i===currentQ)s.classList.add('active');p.appendChild(s);}}
+function showQ(n){document.querySelectorAll('.q-card').forEach(c=>c.classList.remove('visible'));$('summary').classList.remove('visible');if(n<=TOTAL){document.querySelector(`.q-card[data-q="${n}"]`).classList.add('visible');}else{showSummary();}currentQ=n;buildProgress();window.scrollTo({top:0,behavior:'smooth'});}
+function goPrev(f){for(let i=1;i<=TOTAL;i++){const w=$('warn_'+i);if(w)w.classList.remove('visible');}showQ(f-1);}
+function tryNext(f){const q=Q[f-1];let short=false;q.fields.filter(x=>x.kind==='textarea'&&(x.min||0)>0).forEach(x=>{if($(x.id).value.trim().length<x.min)short=true;});const w=$('warn_'+f);if(short&&!dismissed[f]){w.classList.add('visible');w.scrollIntoView({behavior:'smooth',block:'center'});return;}w.classList.remove('visible');showQ(f+1);}
+function forceNext(f){dismissed[f]=1;$('warn_'+f).classList.remove('visible');showQ(f+1);}
+function dismissWarn(f){$('warn_'+f).classList.remove('visible');const t=Q[f-1].fields.find(x=>x.kind==='textarea');if(t)$(t.id).focus();}
+function toggleFiche(b){b.classList.toggle('open');b.nextElementSibling.classList.toggle('open');}
+function setupTAs(){Q.forEach(q=>q.fields.filter(f=>f.kind==='textarea').forEach(f=>{const ta=$(f.id),c=$('count_'+f.id),pa=$('paste_'+f.id),min=f.min||0;
+  ta.addEventListener('paste',e=>{e.preventDefault();pa.classList.add('visible');setTimeout(()=>pa.classList.remove('visible'),3500);});
+  ta.addEventListener('drop',e=>{e.preventDefault();pa.classList.add('visible');setTimeout(()=>pa.classList.remove('visible'),3500);});
+  ta.addEventListener('input',()=>{const len=ta.value.trim().length;c.textContent=len;c.className='count';if(min&&len>0&&len<min)c.classList.add('warn');else if(!min||len>=min)if(len>0)c.classList.add('ok');});
+}));}
+function quality(f){const ta=$(f.id);const min=f.min||0;const len=ta.value.trim().length;if(len===0)return{c:'empty',l:'Non renseign\u00e9e'};if(min&&len<min)return{c:'short',l:'R\u00e9ponse courte'};return{c:'ok',l:'R\u00e9ponse compl\u00e8te'};}
+function showSummary(){const sb=$('summaryBody');sb.innerHTML='';let sh=0,em=0;
+  Q.forEach((q,idx)=>{let inner='';q.fields.forEach(f=>{
+    if(f.kind==='number'){const v=$(f.id).value;inner+=`<div class="s-num"><span>${f.label}</span><b>${v!==''?fmtNum(v)+' '+(f.unit||'\u20AC'):'\u2014'}</b></div>`;}
+    else{const val=$(f.id).value.trim();const ql=quality(f);if(ql.c==='short')sh++;if(ql.c==='empty')em++;inner+=`<div class="s-meta"><span class="b ${ql.c}">${ql.l}</span> \u00b7 ${val.length} caract\u00e8res</div><div class="s-ans ${val?'':'empty'}">${val?esc(val):'\u2014 (non renseign\u00e9)'}</div>`;}
+  });sb.insertAdjacentHTML('beforeend',`<div class="s-sec"><h4>Q${idx+1} \u00b7 ${q.title}</h4>${inner}</div>`);});
+  const gw=$('gw'),gwt=$('gwt');if(sh||em){let m=[];if(em)m.push(`${em} r\u00e9ponse(s) non renseign\u00e9e(s)`);if(sh)m.push(`${sh} r\u00e9ponse(s) courte(s)`);gwt.textContent=m.join(' \u00b7 ')+'. Vous pouvez encore les compl\u00e9ter avant de g\u00e9n\u00e9rer le PDF.';gw.classList.add('visible');}else gw.classList.remove('visible');
+  $('summary').classList.add('visible');$('progress').querySelectorAll('.step').forEach(s=>{s.classList.remove('active');s.classList.add('done');});}
+function downloadPDF(){const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight();const M=18,W=pageW-M*2;let y=M;
+  const C={prune:[140,30,112],pruneDk:[94,19,73],charbon:[40,60,40],gris:[60,60,60],muted:[154,128,148],line:[230,213,224],ok:[29,107,70],warn:[133,92,0]};
+  const trainee=($('trainee').value||'').trim();
+  function strip(s){return (s||'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&laquo;/g,'"').replace(/&raquo;/g,'"');}
+  function space(n){if(y+n>pageH-16){doc.addPage();y=M;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...C.muted);doc.text('TMK Performances \u00b7 '+strip(MODULE.pdfTitle)+(trainee?' \u00b7 '+trainee:''),M,y);y+=8;}}
+  doc.setFillColor(...C.prune);doc.rect(M,y,18,1.6,'F');y+=6;
+  doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...C.charbon);doc.text('TMK PERFORMANCES',M,y);
+  doc.setFont('helvetica','normal');doc.setTextColor(...C.muted);doc.setFontSize(8);doc.text('   \u00b7   '+strip(MODULE.badge),M+40,y);y+=11;
+  doc.setFont('helvetica','bold');doc.setFontSize(19);doc.setTextColor(...C.pruneDk);doc.splitTextToSize(strip(MODULE.pdfTitle),W).forEach(l=>{doc.text(l,M,y);y+=7;});
+  doc.setFont('helvetica','italic');doc.setFontSize(12);doc.setTextColor(...C.prune);doc.text('Synth\u00e8se de vos r\u00e9ponses',M,y);y+=5;
+  doc.setDrawColor(...C.line);doc.setLineWidth(.3);doc.line(M,y,pageW-M,y);y+=6;
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...C.muted);
+  const dt=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  doc.text('Date : '+dt+(trainee?'    \u00b7    Stagiaire : '+trainee:''),M,y);y+=9;
+  Q.forEach((q,idx)=>{space(20);
+    doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(...C.prune);doc.text(String(idx+1).padStart(2,'0'),M,y+5);
+    doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...C.muted);doc.text(strip(q.eyebrow).toUpperCase(),M+13,y);
+    doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...C.pruneDk);const tl=doc.splitTextToSize(strip(q.title),W-13);doc.text(tl,M+13,y+5);y+=5+tl.length*5;
+    doc.setDrawColor(...C.line);doc.setLineWidth(.2);doc.line(M,y,pageW-M,y);y+=5;
+    q.fields.forEach(f=>{
+      if(f.kind==='number'){const v=$(f.id).value;space(6);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...C.charbon);doc.text(strip(f.label)+' :',M,y);doc.setFont('helvetica','normal');doc.setTextColor(...C.gris);doc.text(v!==''?fmtNum(v)+' '+(f.unit||'\u20AC').replace('\u20AC','EUR'):'non renseigne',M+90,y);y+=6;}
+      else{const val=$(f.id).value.trim();const ql=quality(f);space(6);
+        if(f.label){doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...C.charbon);doc.splitTextToSize(strip(f.label),W).forEach(l=>{doc.text(l,M,y);y+=4.6;});}
+        doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...(ql.c==='ok'?C.ok:ql.c==='short'?C.warn:C.muted));doc.text('[ '+ql.l+(val?' \u00b7 '+val.length+' caracteres':'')+' ]',M,y);y+=5;
+        doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...C.gris);doc.splitTextToSize(val||'\u2014 (non renseigne)',W).forEach(l=>{space(5);doc.text(l,M,y);y+=5;});}
+    });y+=7;});
+  const pc=doc.internal.getNumberOfPages();for(let i=1;i<=pc;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...C.muted);doc.text(`${i} / ${pc}`,pageW-M,pageH-8,{align:'right'});doc.text('TMK Performances \u00b7 '+strip(MODULE.pdfTitle)+' \u00b7 \u00e0 d\u00e9poser dans le LMS',M,pageH-8);}
+  doc.save((trainee?MODULE.filename+'_'+trainee.replace(/\s+/g,'_'):MODULE.filename)+'.pdf');}
+buildCards();setupTAs();buildProgress();
+</script></body></html>
